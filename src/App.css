@@ -1,0 +1,401 @@
+#root {
+  margin: 0 ;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  height:  100vh;
+  background:#303030;
+  overflow-x: hidden;
+
+}
+/* *{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+} */
+
+.chats-sidebar{
+  height: calc(100vh - 90px);
+  width: 331px;
+  background: #454545;
+  margin: 25px;
+  border-radius: 13px;
+  padding: 20px;
+} 
+
+
+.poisk {
+  background: #454545;
+  width: 290px;
+  height: 50px;
+  border-radius: 13px;
+  border: 2px solid #5b5b5b;
+  position: relative;
+  display: flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.poisk-input {
+  width: 100%;
+  height: 100%;
+  padding: 0 50px 0 15px;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 16px;
+  border-radius: 13px;
+}
+
+/* Плейсхолдер поиска */
+.poisk-input::placeholder {
+  color: #9e9e9e;
+}
+
+/* Кнопка поиска */
+.poisk-button {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9e9e9e;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-item {
+  display: flex;
+  align-items: flex-start; 
+  padding: 9px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  margin-bottom: 4px;
+}
+
+.chat-item:hover {
+  background: #404040;
+}
+
+.chat-item.active {
+  background: #3d3d3d;
+}
+
+.chat-avatar {
+  position: relative;
+  margin-right: 16px;
+  flex-shrink: 0; /* чтобы аватарка не сжималась */
+}
+
+.chats-list {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chat-name {
+  color: #ffffff;
+}
+
+.last-message {
+  color: #a7a7a7;
+  /*  свойства для ограничения текста */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1; /* занимает все доступное пространство */
+  min-width: 0; 
+}
+
+.last-time {
+  color: #a7a7a7;
+}
+
+.chat-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 1000px;
+  background: linear-gradient(to top, #4e8ad8, #523cca);
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+/*  СТИЛИ */
+
+.chat-details {
+  flex: 1; /* занимает все оставшееся пространство */
+  min-width: 0; /*  для корректной работы переполнения */
+}
+
+.chat-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px; /* отступ между сообщением и временем/бейджем */
+}
+
+.last-message-container {
+  display: flex;
+  align-items: center;
+  flex: 1; /* занимает все доступное пространство */
+  min-width: 0; /* важно для работы ellipsis */
+  gap: 8px; /* отступ между текстом и временем */
+}
+
+.last-time-message {
+  color: #a7a7a7;
+  font-size: 12px;
+  flex-shrink: 0; /* время не сжимается */
+  margin-left: auto; /* сдвигает время вправо */
+}
+
+.unread-badge {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4e8ad8;
+  flex-shrink: 0; /* бейдж не сжимается */
+}
+/* /  новый чат */
+
+.sidebar-bottom {
+  /* position: absolute; */
+  bottom:  40px;
+  /* left: 9px;
+  right: 9px; */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 490px;
+}
+
+.user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 1000px;
+  flex-shrink: 0;
+  background: linear-gradient(45deg, #adf032, #ee2424);
+}
+
+.new-chat-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 240px;  
+  padding: 12px 16px;
+  background: #44349e;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  
+}
+
+.new-chat-button:hover {
+  background: #3a7bc8;
+}
+
+
+/* ЧАТ С ВОЛОДЕЙ */
+.chat-main{
+  width: calc(100vw - 331px);
+  height: calc(100vh - 50px);
+  background: hsl(0, 0%, 23%);
+  margin: 25px;
+  border-radius: 13px;
+  margin-left: 0;
+}
+/* ОБЛАСТЬ ПЕРЕПИСКИ */
+.chat-main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Шапка чата */
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #5b5b5b;
+}
+
+.chat-user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-header .user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 1000px;
+  background: linear-gradient(to top, #4e8ad8, #523cca);
+  position: relative;
+}
+
+.chat-header .status-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #4CAF50;
+  border: 2px solid #454545;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.user-name {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.user-status {
+  color: #a7a7a7;
+  font-size: 14px;
+}
+
+.chat-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  color: #a7a7a7;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  background: #5b5b5b;
+}
+
+/* Область сообщений */
+.messages-area {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+/* Сообщения */
+.message {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 70%;
+}
+
+.message.received {
+  align-self: flex-start;
+}
+
+.message.sent {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.message-bubble {
+  padding: 12px 16px;
+  border-radius: 18px;
+  max-width: 100%;
+}
+
+.message.received .message-bubble {
+  background: #5b5b5b;
+  border-bottom-left-radius: 4px;
+}
+
+.message.sent .message-bubble {
+  background: #4e8ad8;
+  border-bottom-right-radius: 4px;
+}
+
+.message-text {
+  color: #ffffff;
+}
+
+.message-time {
+  color: #a7a7a7;
+  font-size: 11px;
+  text-align: right;
+  margin-top: 4px;
+}
+
+/* Панель ввода */
+.input-panel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid #5b5b5b;
+}
+
+.input-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.input-button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  color: #a7a7a7;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.input-button:hover {
+  background: #5b5b5b;
+}
+
+.message-input {
+  flex: 1;
+  padding: 12px 16px;
+  background: #5b5b5b;
+  border: none;
+  border-radius: 20px;
+  color: #ffffff;
+}
+
+.message-input::placeholder {
+  color: #a7a7a7;
+}
+
+.send-button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: #4e8ad8;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.send-button:hover {
+  background: #3a7bc8;
+}
